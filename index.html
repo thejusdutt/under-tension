@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#131822">
-<meta name="description" content="Under Tension — 18-movement home hypertrophy reference. Dumbbells to 30 kg + bodyweight, stretch-biased.">
-<title>UNDER TENSION · 30 kg Home Protocol</title>
+<title>Home Dumbbell Workout: 18 Exercises up to 30 kg | Under Tension</title>
+<meta name="description" content="Free home dumbbell workout for muscle growth: 18 exercises for chest, back, shoulders, arms and legs with dumbbells up to 30 kg, 3D animations and a set timer.">
+<link rel="canonical" href="https://under-tension.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Under Tension">
+<meta property="og:title" content="Home Dumbbell Workout: 18 Exercises up to 30 kg | Under Tension">
+<meta property="og:description" content="Free home dumbbell workout for muscle growth: 18 exercises for chest, back, shoulders, arms and legs with dumbbells up to 30 kg, 3D animations and a set timer.">
+<meta property="og:url" content="https://under-tension.pages.dev/">
+<meta property="og:image" content="https://under-tension.pages.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Under Tension: 18 home dumbbell exercises with 3D animated figures">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -104,7 +115,7 @@ body.live .tapcue{display:none}
 .notes{margin:48px 0 20px;border-top:1px solid var(--steel);padding-top:18px}
 .notes h2{font-size:15px;font-family:var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 .notes ol{margin:12px 0 0 18px;color:var(--dim);font-size:12.5px;display:grid;gap:8px}
-.colophon{color:var(--steel);font:500 11px/1.6 var(--mono);margin-top:22px}
+.colophon{color:var(--dim);font:500 11px/1.6 var(--mono);margin-top:22px}
 </style>
 </head>
 <body>
@@ -1009,7 +1020,12 @@ function setOpen(c){
   open.querySelector('.toggle').setAttribute('aria-expanded','true');
   open.querySelector('.toggle').textContent='–';
   open.querySelector('.xbody').hidden=false}}
-cards.forEach(c=>c.querySelector('.toggle').addEventListener('click',()=>setOpen(c)));
+cards.forEach(c=>{const t=c.querySelector('.toggle');
+ t.addEventListener('click',()=>setOpen(c));
+ /* the visible label is only a plus sign */
+ t.setAttribute('aria-label','Details: '+c.querySelector('h3').textContent);
+ /* <output> is a live region: without this a screen reader speaks every tick */
+ c.querySelector('.tread').setAttribute('aria-live','off')});
 
 /* ---------- active nav segment ---------- */
 const links=[...document.querySelectorAll('.segnav a')];

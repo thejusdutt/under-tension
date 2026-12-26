@@ -1,4 +1,4 @@
-# UNDER TENSION
+# Under Tension: home dumbbell workout with 3D animated exercises
 
 **Live: https://under-tension.pages.dev**
 
@@ -87,3 +87,7 @@ Hosted on Cloudflare Pages:
 ```sh
 npx wrangler pages deploy . --project-name=under-tension
 ```
+
+## License
+
+[MIT](LICENSE)
